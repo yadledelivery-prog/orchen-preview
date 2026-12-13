@@ -521,7 +521,7 @@ main.journey>section[data-step="0"]>h2{display:none!important}
 .journey{padding-bottom:96px}
 }/* 13.12d – Claude: "הגעתם / לאוֹרחֵן בכנרת" with a small sun as the holam on the vav */
 .sun-vav{position:relative;display:inline-block}
-.sun-holam{position:absolute;width:.38em;height:.38em;top:.08em;filter:drop-shadow(0 0 3px #ffcf4d99);left:50%;transform:translateX(-50%);overflow:visible;animation:sunSpin 9s linear infinite}
+.sun-holam{position:absolute;width:.38em;height:.38em;top:.2em;filter:drop-shadow(0 0 3px #ffcf4d99);left:calc(50% + .13em);transform:translateX(-50%);overflow:visible;animation:sunSpin 9s linear infinite}
 @keyframes sunSpin{to{transform:translateX(-50%) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.sun-holam{animation:none}}/* 13.12e – Claude: page behind the intro stays hidden, so the heading doesn't show and then re-animate (flicker) when the intro leaves */
 body:has(> .j-intro) .journey{visibility:hidden}
