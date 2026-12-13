@@ -399,6 +399,33 @@ main.journey>section[data-step="0"]>h2{display:none!important}
 @media(prefers-reduced-motion:reduce){
   .j-intro .intro-greeting,.brush-glyph,.ink-in{animation:none!important;opacity:1;filter:none;transform:none;}
 }
+
+/* Revision 4.1: round the entire property-card header without clipping text. */
+.journey .property .opt.ban,
+.journey .property .opt.ban.on{background:transparent;border-radius:inherit;overflow:visible;}
+.journey .property .opt.ban .bimg{border-start-start-radius:inherit;border-start-end-radius:inherit;border-end-start-radius:0;border-end-end-radius:0;}
+
+/* Revision 4.2 – skipping Shabbat meals continues the regular journey navigation. */
+.journey .j-actions .skip-meals,
+.journey #meals .j-meal-actions > button.j-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:54px;padding:13px 25px;border:0;border-radius:16px;
+  background:#0b6574;color:#fff;font:800 21px/1.4 'Assistant',Arial,sans-serif;
+  box-shadow:0 5px 15px #0b657422;cursor:pointer;text-decoration:none;
+  white-space:normal;text-wrap:balance;overflow:visible;
+  transition:background .25s,transform .25s;
+}
+.journey .j-actions .skip-meals{justify-self:end;max-width:100%;}
+.journey .j-actions .skip-meals::after,
+.journey #meals .j-meal-actions > button.j-link::after{content:'←';flex:none;}
+.journey .j-actions .skip-meals[hidden]{display:none!important;}
+@media(max-width:700px){
+  .journey .j-actions .skip-meals,
+  .journey #meals .j-meal-actions > button.j-link{font-size:18px;padding:12px 19px;gap:8px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey .j-actions .skip-meals,.journey #meals .j-meal-actions > button.j-link{transition:none;}
+}
 /* 13.12b – Claude: greeting fade starts only once the brush font is loaded, so the whole 2.8s darkening is visible */
 .j-intro .intro-pending{opacity:0}
 </style>
