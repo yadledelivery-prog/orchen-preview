@@ -2,6 +2,7 @@
 <html dir="rtl" lang="he" class="ui-preparing">
 <head>
 <style>html.ui-preparing body{visibility:hidden}</style>
+<!-- Revision 4: unmasked Hebrew word reveal; intact 2.8s greeting fade; preserve Claude 13.12 timing, chat and loading changes. Presentation only. -->
 <!-- Revision 3: calm 7-second intro, plain unbroken property labels, left support, Kol Tuv Shabbat palette and skip to summary. Claude fixes reconstructed from supplied notes; preview popup disabled via PREVIEW_DISABLE_POPUP. New handwriting font: Gveret Levin (OFL, Google Fonts); Assistant for legibility. No server/business changes. -->
 <!-- Revision 2: clear mem glyph (Assistant), faster opening, loading state, sequential property entrances and grouped contact form. UI redesign only. Fonts: Playpen Sans Hebrew 800 (OFL, modern thick handwriting), Assistant (OFL, readable body). Calls: publicInfo, submitPublicRequest, chatAsk, popupImage, feedbackInfo, submitFeedback. PROPERTY_INFO below: owner may fill details/videos. No live requests sent during QA. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Gveret+Levin&display=swap" rel="stylesheet">
@@ -247,12 +248,12 @@ main.journey>header.hero{display:none}
 .j-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;line-height:1.1}.j-mark{width:45px;height:45px;border-radius:50%;background:#0b6574;color:#fff;display:grid;place-items:center;font-size:29px}.j-brand small{display:block;font-size:12px;letter-spacing:2px;color:#597477;margin-top:5px;font-weight:600;direction:ltr}
 .j-progress{display:flex;gap:5px;align-items:center}.j-progress i{width:23px;height:5px;background:#b6d0cf;border-radius:8px}.j-progress i.active{background:#0b6574}.j-count{font-size:13px;color:#41636a;white-space:nowrap}
 .j-heading{text-align:center;max-width:800px;margin:0 auto 24px}.j-kicker{font-size:13px;font-weight:800;letter-spacing:1px;color:#376e75;display:flex;align-items:center;justify-content:center;gap:8px}.j-kicker:before,.j-kicker:after{content:'';width:24px;height:1px;background:#b6a16c}.j-heading h1,.brush-title{font-family:var(--brush);font-weight:800;font-size:clamp(32px,5vw,57px);line-height:1.35;margin:10px 0;color:#105866;letter-spacing:-.055em;text-wrap:balance;-webkit-text-stroke:.45px currentColor}.j-heading p{margin:12px 0;color:#47676e;font-size:19px}.j-underline{display:block;margin:auto;width:142px;height:13px;color:#e2a94d;overflow:visible}.j-underline path{stroke-dasharray:180;stroke-dashoffset:180;animation:drawLine .5s .75s forwards}@keyframes drawLine{to{stroke-dashoffset:0}}
-.ink-in{animation:ink .9s cubic-bezier(.15,.7,.3,1) both}@keyframes ink{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%);transform:translateX(10px)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}}
+.ink-in{animation:ink .9s cubic-bezier(.15,.7,.3,1) both}@keyframes ink{from{opacity:0;transform:translate(5px,3px);filter:blur(1px)}to{opacity:1;transform:none;filter:none}}
 .journey section{margin:0 auto;background:#fffefaed;border:1px solid #fff;border-radius:26px;box-shadow:0 15px 48px #164b4c16;padding:24px;max-width:760px}.journey section[data-step="0"]{background:transparent;box-shadow:none;border:0;padding:0;max-width:100%}.journey section[data-step="0"]>h2,.journey section[data-step="1"]>h2,.journey section[data-step="2"]>h2,.journey section[data-step="3"]>h2{display:none}
 .journey .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.journey .property{min-width:0;background:#fffdf8;border:1px solid #fff;box-shadow:0 10px 28px #15494b20;border-radius:23px;overflow:hidden;animation:cardIn .65s both;position:relative}.property:nth-child(2){animation-delay:.12s}.property:nth-child(3){animation-delay:.24s}@keyframes cardIn{from{opacity:0;transform:translateY(24px) rotate(-1deg)}to{opacity:1;transform:none}}
 .journey .property .opt.ban{height:230px;border:0;box-shadow:none;border-radius:0;display:flex;width:100%;padding:0;font:inherit;cursor:pointer}.journey .property .opt.ban .bimg{width:100%;min-height:160px}.journey .property .opt.ban .blab{background:#fffdf8;font-size:23px;flex-basis:52px;color:#105866;font-family:var(--brush);font-weight:800;border:0}.journey .property .opt.ban.on .blab{color:#fff;background:#0b6574}.property-actions{padding:0 13px 15px;display:flex;gap:8px;justify-content:space-between}.property-actions button{flex:1;border:1px solid #c8dedd;border-radius:12px;padding:10px 3px;font:700 15px 'Assistant',sans-serif;color:#105866;background:#fff;cursor:pointer}.property-actions .choose{background:#0b6574;color:white;border-color:#0b6574}
 .journey .seg{max-width:430px;margin:20px auto 0}.journey .seg .opt{font:700 18px 'Assistant',sans-serif;cursor:pointer;}.journey .seg .opt.on{background:#0b6574;color:white}
-.j-actions{max-width:760px;display:flex;align-items:center;gap:10px;margin:22px auto 0;justify-content:space-between}.j-actions .next,.brush-button{font:800 21px/1.4 var(--brush);color:#fff;background:#0b6574;border:0;cursor:pointer;min-height:54px;padding:12px 27px;clip-path:polygon(1% 8%,96% 0,100% 14%,98% 89%,3% 100%,0 82%);border-radius:12px;}.j-actions .next:disabled{opacity:.4;cursor:default}.j-back,.j-link{background:none;border:0;color:#315d64;text-decoration:underline;text-underline-offset:4px;font:700 17px 'Assistant',sans-serif;cursor:pointer;padding:12px}.j-actions .spacer{flex:1}
+.j-actions{max-width:760px;display:flex;align-items:center;gap:10px;margin:22px auto 0;justify-content:space-between}.j-actions .next,.brush-button{font:800 21px/1.4 var(--brush);color:#fff;background:#0b6574;border:0;cursor:pointer;min-height:54px;padding:12px 27px;border-radius:12px;}.j-actions .next:disabled{opacity:.4;cursor:default}.j-back,.j-link{background:none;border:0;color:#315d64;text-decoration:underline;text-underline-offset:4px;font:700 17px 'Assistant',sans-serif;cursor:pointer;padding:12px}.j-actions .spacer{flex:1}
 .journey .calbar{margin-bottom:15px}.journey table.cal{border-spacing:4px;border-collapse:separate}.journey table.cal td{height:66px;border:0;border-radius:10px}.journey td.free{background:#e1f1ee}.journey td.sel{background:#0b6574!important}.journey td.range{background:#b9ded9}.journey .legend{flex-wrap:wrap;gap:10px}.journey .gbox{border:0;padding:0;margin:0}.journey .gt{display:none}.journey .grow{padding:17px 8px;border-bottom:1px solid #e0ece8;font-size:22px}.journey .grow small{font-size:14px}.journey .stp button{width:44px;height:44px;font-size:25px;border:1px solid #b7d4d2}.journey .stp input{font-size:21px;width:48px}.journey label{font-size:17px;font-weight:700}.journey input,.journey textarea{border-radius:11px;border-color:#c9ddda}.journey .send{background:#0b6574;font:800 22px var(--brush)}
 .journey #meals{background:#fffefa;color:#103e49;padding:0;overflow:hidden}.journey #meals .mealsIn{background:none;padding:22px}.journey #meals h2,.journey #meals p{color:#103e49;text-shadow:none}.journey #meals .hot{color:#105866}.journey #meals .menuLink{color:#105866}.journey #meals .tag{background:#f9ca69}.j-meal-photo{width:100%;max-height:330px;object-fit:contain;background:#f3ead9;display:block}.j-meal-actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}.j-meal-actions button{flex:1}.j-summary{display:grid;gap:12px}.j-summary div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #dbe9e6;padding:10px 0}.j-summary strong{text-align:left}.j-offer{position:relative;background:#fff6dc;border:1px solid #efd598;border-radius:19px;text-align:center;padding:20px;margin:18px 0;overflow:hidden}.j-offer .brush-title{font-size:28px}.j-offer strong{font-size:30px;color:#0b6574}.j-offer s{color:#6a7370}.j-offer .search-icon{font-size:36px;display:inline-block;animation:seek .65s ease-in-out alternate infinite}@keyframes seek{from{transform:translateX(-18px) rotate(-15deg)}to{transform:translateX(18px) rotate(15deg)}}.j-offer .confetti{position:absolute;top:-10px;width:8px;height:11px;background:var(--gold);animation:confetti 1.5s ease-in forwards;pointer-events:none}@keyframes confetti{to{transform:translateY(220px) rotate(300deg);opacity:0}}
 .j-intro{position:fixed;inset:0;background:linear-gradient(130deg,#083e4ad9,#0d67728c),var(--lake-photo) center/cover;z-index:40;display:grid;place-items:center;text-align:center;color:#fff;padding:30px;overflow:hidden}.j-intro .brush-title{color:#fff;font-size:clamp(42px,8vw,92px);max-width:850px;text-shadow:0 3px 22px #07343c55}.j-intro .j-skip{position:absolute;bottom:30px;left:30px;color:#fff;background:#0a384d5c;border:1px solid #fff9;padding:12px 20px;border-radius:30px;font:700 17px 'Assistant',sans-serif;cursor:pointer}.j-intro .j-english{position:absolute;top:35px;letter-spacing:4px;font-size:14px}.j-intro .j-underline{color:#f9ca69;width:190px}.j-loading{text-align:center;margin:20px auto;color:#245b64}.j-loading button{margin:10px}.j-ready .j-loading{display:none}.j-wait .property-actions,.j-wait .property .opt,.j-wait #types{pointer-events:none;opacity:.55}
@@ -265,8 +266,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 main.journey>section[data-step="0"]>h2{display:none!important}
 .j-actions .next[hidden],.j-actions .j-back[hidden]{display:none!important}
 .j-heading h1.ink-in,.j-intro .brush-title.ink-in{animation:none;clip-path:none;transform:none}
-.brush-word{display:inline-block;white-space:nowrap}.brush-glyph{display:inline-block;clip-path:inset(0);animation:brushGlyph .36s cubic-bezier(.25,.65,.4,1) both;animation-delay:calc(var(--i)*35ms);}
-@keyframes brushGlyph{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%);transform:translate(2px,-2px) rotate(2deg)}45%{clip-path:polygon(48% 0,100% 0,100% 100%,64% 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}}
+.brush-word{display:inline-block;white-space:nowrap;overflow:visible}.brush-glyph{display:inline-block;overflow:visible;animation:brushGlyph .36s cubic-bezier(.25,.65,.4,1) both;animation-delay:calc(var(--i)*35ms);}
+@keyframes brushGlyph{from{opacity:0;transform:translate(4px,3px);filter:blur(1.1px)}to{opacity:1;transform:none;filter:none}}
 .j-intro .brush-title{letter-spacing:-.07em}.j-intro .brush-glyph{animation-delay:calc(var(--i)*38ms)}
 @media(max-width:700px){.journey~a.wa{right:12px;bottom:12px;width:48px;height:48px}.journey~#chatBtn{right:12px;bottom:66px;width:44px;height:44px}.journey .property-actions{padding-left:12px}.j-heading h1{line-height:1.25}.j-actions{padding-right:60px}}
 @media(prefers-reduced-motion:reduce){.brush-glyph{animation:none;clip-path:none}}
@@ -319,8 +320,8 @@ main.journey>section[data-step="0"]>h2{display:none!important}
 .j-intro .brush-title{color:#17454d;text-shadow:none;font-size:clamp(44px,8vw,88px);max-width:min(850px,92vw)}
 .j-intro .j-english{color:#37666c;letter-spacing:5px}.j-intro .j-skip{background:#ffffff65;color:#28575c;border:1px solid #77999c;box-shadow:none}
 .j-intro .j-underline{color:#b78b47}.j-intro .j-underline path{animation-delay:1.65s;animation-duration:1s}
-.j-intro .intro-greeting .brush-glyph{animation:greetingTone 2.65s cubic-bezier(.26,.65,.25,1) both;animation-delay:calc(var(--i)*45ms)}
-@keyframes greetingTone{0%{color:#b1d1d0;opacity:.18;filter:blur(1.8px);transform:translateY(6px)}40%{opacity:.85;color:#7fa7a8;filter:blur(0)}100%{color:#17454d;opacity:1;filter:none;transform:none}}
+.j-intro .intro-greeting{animation:greetingTone 2.8s ease-in-out backwards}
+@keyframes greetingTone{0%{color:#d3e5e2;opacity:0}40%{color:#93b7b5;opacity:.65}100%{color:#17454d;opacity:1}}
 .j-intro.intro-leaving{opacity:0;pointer-events:none}.j-intro .intro-fade{animation:introIn 1s ease both}@keyframes introIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .journey .property .opt.ban .blab{display:block!important;align-content:center;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;font:800 clamp(21px,2.2vw,27px)/1.2 'Assistant',Arial,sans-serif;letter-spacing:0;padding:10px 5px;flex:0 0 58px;min-width:0;width:100%}
 .journey .property .opt.ban .blab .clear-mem{display:inline!important;font:inherit!important}
@@ -333,7 +334,7 @@ main.journey>section[data-step="0"]>h2{display:none!important}
 .j-actions{padding-left:68px;padding-right:0;position:relative}.j-actions.shabbat-next{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding-left:68px}.j-actions.shabbat-next>.spacer{display:none}.j-actions.shabbat-next .j-back{grid-column:1;grid-row:1;align-self:center}.j-actions.shabbat-next .next{grid-column:2;grid-row:1;background:linear-gradient(135deg,var(--kt-wine),var(--kt-dark));color:#fff8e9;border:1px solid var(--kt-gold);max-width:none;width:100%;min-height:70px;font-size:20px;box-shadow:0 6px 20px #641c2630;display:flex;align-items:center;justify-content:center;gap:12px;white-space:normal;text-wrap:balance}.j-actions.shabbat-next .next .shabbat-art{width:116px;height:auto;color:#fff1dc;flex:none}.j-actions .skip-meals{grid-column:2;justify-self:center;color:var(--kt-wine);font:700 17px 'Assistant',sans-serif;padding:7px 14px;background:#fffbf4a8;border:1px solid #c69b5480;border-radius:999px;cursor:pointer}.skip-meals[hidden]{display:none!important}
 .journey #meals{background:var(--kt-cream);border:1px solid #c69b5480;color:var(--kt-dark);box-shadow:0 18px 45px #641c261c}.j-meal-illustration{background:linear-gradient(150deg,#fffdf7,#f4e8d3);color:#282521;padding:22px 20px 8px;text-align:center;border-bottom:1px solid #ddc49c}.j-meal-illustration .shabbat-art{display:block;width:min(100%,390px);height:auto;margin:0 auto}.kt-brand{display:inline-flex;gap:10px;align-items:center;justify-content:center;color:var(--kt-wine);font-size:19px;font-weight:800}.kt-brand:before,.kt-brand:after{content:'';width:34px;height:1px;background:var(--kt-gold)}.journey #meals .mealsIn{padding:24px 28px;color:var(--kt-dark)}.journey #meals h2,.journey #meals p{color:var(--kt-dark)}.journey #meals h2{font:700 35px/1.4 var(--brush)}.journey #meals .hot,.journey #meals .menuLink{color:var(--kt-wine)}.journey #meals .tag{background:#f1e0bd;color:var(--kt-dark)}.journey #meals .mealBtn{background:var(--kt-wine);color:#fff8ed;border:1px solid var(--kt-gold);font:800 20px 'Assistant',Arial,sans-serif}.journey #meals .brush-button{background:#fffdf6;color:var(--kt-wine);border:1px solid var(--kt-gold);box-shadow:none}.journey #meals .j-link{color:var(--kt-wine);font-weight:700}.j-meal-actions{align-items:center}.journey.meal-stage .j-heading h1{color:var(--kt-wine)}.journey.meal-stage .j-underline{color:var(--kt-gold)}
 @media(max-width:700px){.journey~a.wa{left:12px!important;bottom:12px;width:48px;height:48px}.journey~#chatBtn{left:12px!important;bottom:66px;width:44px;height:44px}.journey~#chatTip{left:65px!important;bottom:69px;max-width:calc(100vw - 86px)}.journey~#chatBox{left:8px!important;bottom:12px}.journey .property .opt.ban .blab{flex-basis:48px;font-size:24px;padding:7px}.j-actions,.j-actions:has(.long-next),.j-actions.shabbat-next{padding-left:55px;padding-right:0;gap:8px}.j-actions.shabbat-next{grid-template-columns:1fr}.j-actions.shabbat-next .j-back{grid-column:1;grid-row:3;justify-self:start}.j-actions.shabbat-next .next{grid-column:1;grid-row:1;max-width:100%;font-size:17px;padding:12px 10px;gap:7px}.j-actions.shabbat-next .next .shabbat-art{width:80px}.j-actions .skip-meals{grid-column:1;font-size:16px}.journey #meals .mealsIn{padding:18px}.j-meal-actions{flex-direction:column;align-items:stretch}.j-meal-actions button{width:100%}}
-@media(prefers-reduced-motion:reduce){.j-intro .intro-greeting .brush-glyph,.journey .stage-arrival,.journey .reveal-properties .property{animation:none!important;opacity:1;filter:none;color:inherit;transform:none}.j-intro{transition:none}}
+@media(prefers-reduced-motion:reduce){.j-intro .intro-greeting,.journey .stage-arrival,.journey .reveal-properties .property{animation:none!important;opacity:1;filter:none;color:inherit;transform:none}.j-intro{transition:none}}
 
 
 /* Programmatic focus on a screen heading is announced without a decorative focus rectangle. */
@@ -343,7 +344,7 @@ main.journey>section[data-step="0"]>h2{display:none!important}
 @media(max-width:700px){.journey~#chatTip{bottom:118px;left:12px!important;max-width:180px}}
 
 /* 13.12 – Claude: no clipping of tall letters (ל), +0.5s on every animation */
-@keyframes brushGlyph{from{clip-path:polygon(120% -60%,120% -60%,120% 160%,120% 160%);transform:translate(2px,-2px) rotate(2deg)}45%{clip-path:polygon(48% -60%,120% -60%,120% 160%,64% 160%)}to{clip-path:polygon(-20% -60%,120% -60%,120% 160%,-20% 160%);transform:none}}
+/* brushGlyph uses the unmasked opacity/translation animation above. */
 .brush-glyph{clip-path:none}
 .j-heading h1,.brush-title,.j-intro .brush-title{overflow:visible;line-height:1.45;padding-top:.15em}
 @media (prefers-reduced-motion:no-preference){
@@ -351,7 +352,7 @@ main.journey>section[data-step="0"]>h2{display:none!important}
 .j-intro .brush-glyph{animation-duration:1.15s!important}
 .j-underline path{animation-duration:1.25s!important}
 .j-intro .j-underline path{animation-duration:1.5s!important}
-.j-intro .intro-greeting .brush-glyph{animation-duration:3.15s!important}
+.j-intro .intro-greeting{animation-duration:2.8s!important}
 .j-intro .intro-fade{animation-duration:1.5s!important}
 .j-intro{transition:opacity 1.15s ease!important}
 .journey .reveal-properties .property{animation-duration:1.52s!important}
@@ -364,7 +365,41 @@ main.journey>section[data-step="0"]>h2{display:none!important}
 .journey .property .opt.ban .blab{font-size:clamp(26px,2.6vw,32px)!important;line-height:1.35!important;overflow:visible}
 .journey~#chatTip{max-width:170px!important;font-size:.82rem;padding:.45rem .65rem;bottom:122px;left:12px!important;animation:tipLife 7s ease forwards!important}
 @keyframes tipLife{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:none}100%{opacity:0;visibility:hidden;transform:translateY(4px)}}
-@media (max-width:1100px){.journey~#chatTip{display:none!important}}</style>
+@media (max-width:1100px){.journey~#chatTip{display:none!important}}
+
+/* Revision 4 – text has no mask; complete-word reveal and roomy Hebrew glyph boxes.
+   Keep the existing Gveret Levin face until a clearer free brush face is visually approved. */
+.j-heading,.j-heading h1,.brush-title,.brush-word,.brush-glyph,
+.j-intro,.j-intro>div,.j-offer,.journey section[data-step="0"],.journey .opts,
+.journey .property,.journey .property .opt.ban,.journey .property .opt.ban .blab{
+  overflow:visible;clip-path:none;
+}
+.j-heading h1,.brush-title,.j-intro .brush-title{
+  line-height:1.6;padding:.18em .12em .22em;letter-spacing:0;
+}
+.brush-word,.brush-glyph{line-height:inherit;vertical-align:baseline;}
+.j-intro .brush-title{max-width:min(850px,calc(100vw - 60px));margin-inline:auto;}
+.j-intro .intro-greeting{color:#17454d;opacity:1;filter:none;transform:none;}
+.j-intro .intro-fade{line-height:1.6;padding-block:.08em;overflow:visible;}
+.journey .property .opt.ban .bimg{border-radius:23px 23px 0 0;}
+.journey .property .opt.ban .blab{
+  line-height:1.5!important;padding:7px 8px;flex:0 0 auto;min-height:58px;
+  font-size:clamp(26px,2.6vw,32px)!important;
+}
+.journey #meals{overflow:visible;}
+.j-meal-illustration{border-radius:25px 25px 0 0;}
+.journey #meals h2,.j-tour h2{line-height:1.55;padding-block:.12em .18em;overflow:visible;}
+@media(max-width:700px){
+  .j-heading h1{font-size:clamp(29px,8.5vw,36px);line-height:1.6;}
+  .j-intro .brush-title{font-size:clamp(34px,10.5vw,58px);line-height:1.6;}
+  .journey .property .opt.ban .bimg{border-radius:21px 21px 0 0;}
+  .journey .property .opt.ban .blab{min-height:48px;font-size:26px!important;padding:5px 8px;}
+  .j-meal-illustration{border-radius:19px 19px 0 0;}
+}
+@media(prefers-reduced-motion:reduce){
+  .j-intro .intro-greeting,.brush-glyph,.ink-in{animation:none!important;opacity:1;filter:none;transform:none;}
+}
+</style>
 </head>
 <body>
 <main>
@@ -751,7 +786,7 @@ const PROPERTY_INFO={zimmer:{title:'צימר',photos:['banners/zimmer.webp','med
  function validDates(){return !!(S.from&&pd(S.from)>=today()&&(S.type==='hourly'?!BUSY[S.from]&&+$('hours').value>=+(INFO.hourly||{}).minH&&$('start').value: S.to&&S.to>S.from&&!clashNights().length));}
  function showError(t){err.textContent=t||'';err.hidden=!t;}
  function paintProgress(){top.querySelector('.j-progress').innerHTML=Array.from({length:6},(_,i)=>'<i class="'+(i<=step?'active':'')+'"></i>').join('');top.querySelector('.j-count').textContent='שלב '+(step+1)+' מתוך 6';}
- function brushWrite(el,text){el.replaceChildren();let i=0;el.setAttribute('aria-label',text);text.split(/(\s+)/).forEach(word=>{if(/^\s+$/.test(word)){el.append(document.createTextNode(word));return;}let w=make('span','brush-word');w.setAttribute('aria-hidden','true');Array.from(word).forEach(c=>{let g=make('span','brush-glyph');g.textContent=c;g.style.setProperty('--i',i++);w.append(g);});el.append(w);});}
+ function brushWrite(el,text){el.replaceChildren();let i=0;el.setAttribute('aria-label',text);text.split(/(\s+)/).filter(Boolean).forEach(word=>{if(/^\s+$/.test(word)){el.append(document.createTextNode(word));return;}let w=make('span','brush-word brush-glyph');w.setAttribute('aria-hidden','true');w.textContent=word;w.style.setProperty('--i',i);i+=Array.from(word).length;el.append(w);});}
  function brushLabel(el,text){el.textContent=text;}
  function writeTitle(text){let h=heading.querySelector('h1');h.classList.remove('ink-in');brushWrite(h,text);h.classList.add('ink-in');}
  function putSummary(){summaryBody.replaceChildren();let q=custQuote();const pairs=[['הנכס',PROPERTY_INFO[S.option]?.title||''],['מועד',S.type==='hourly'?fmt(S.from)+' · '+$('start').value+' · '+$('hours').value+' שעות':fmt(S.from)+' — '+fmt(S.to)],['אורחים',$('adults').value+' מבוגרים · '+$('kids').value+' ילדים · '+$('infants').value+' תינוקות'],['על שם',$('name').value],['ארוחות שבת',$('meals1').checked?'מעוניינים – המחיר יתואם מולכם':'ללא ארוחות']];if(S.type==='hourly')pairs.push(['מחיר משוער',$('hprice').textContent.replace('מחיר משוער: ','')]);else pairs.push(['מחיר אירוח משוער',q&&q.total&&!q.missing?q.total.toLocaleString('he-IL')+' ₪':'המחיר יימסר באישור']);pairs.forEach(([a,b])=>{let r=make('div');let l=make('span'),v=make('strong');l.textContent=a;v.textContent=b;r.append(l,v);summaryBody.append(r);});let p=make('p','muted');p.textContent='שיגור הבקשה אינו אישור הזמנה. המארחים יחזרו אליכם לאישור סופי של הזמינות והמחיר.';summaryBody.append(p);}
@@ -780,7 +815,7 @@ const PROPERTY_INFO={zimmer:{title:'צימר',photos:['banners/zimmer.webp','med
  new MutationObserver(()=>{if(done.hidden){if(step===5){next.disabled=send.disabled;brushLabel(next,send.disabled?'משגרים את הבקשה…':'שיגור בקשת האירוח ←');if($('msg').textContent)showError($('msg').textContent);}return;}finished=true;steps.forEach(e=>e.hidden=true);nav.hidden=aux.hidden=err.hidden=true;writeTitle('איזה כיף! אנחנו כבר מחכים לכם בטבריה!');heading.querySelector('p').textContent='בקשת האירוח התקבלה וממתינה לאישור.';done.scrollIntoView({behavior:'smooth'});}).observe(form,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden']});
  window.refreshJourney=function(){if(INFO.whatsapp){$('chatWa').href=waLink();$('wa').href=waLink();}update();};
  const intro=make('div','j-intro','<div class="j-english">OR CHEN · KINNERET</div><div><div class="brush-title intro-greeting" role="status">שלום וברכה!</div>'+underline+'</div><button type="button" class="j-skip">דלגו לפתיחת ההזמנה ←</button>');
- document.body.append(intro);const introText=intro.querySelector('.brush-title');brushWrite(introText,'שלום וברכה!');
+ document.body.append(intro);const introText=intro.querySelector('.brush-title');/* Greeting is one intact text node: no stagger or glyph masks. */
  let ending=false;introText.style.transition='opacity .5s ease';const fadeTimer=setTimeout(()=>{introText.style.opacity='0';},3400);const introTimer=setTimeout(()=>{introText.style.opacity='1';introText.classList.remove('intro-greeting');brushWrite(introText,'הגעתם לאור חן בכנרת');let sub=make('div','intro-fade');sub.style.fontSize='.65em';sub.style.animationDelay='.9s';brushWrite(sub,'דירות נופש בטבריה');introText.append(sub);},3900);
  const endTimer=setTimeout(()=>endIntro(false),7850);
  function endIntro(skip){if(ending||introDone)return;ending=true;clearTimeout(introTimer);clearTimeout(endTimer);clearTimeout(fadeTimer);const finish=()=>{introDone=true;intro.remove();go(0);};if(skip||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}intro.classList.add('intro-leaving');setTimeout(finish,1150);}
