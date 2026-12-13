@@ -426,6 +426,91 @@ main.journey>section[data-step="0"]>h2{display:none!important}
 @media(prefers-reduced-motion:reduce){
   .journey .j-actions .skip-meals,.journey #meals .j-meal-actions > button.j-link{transition:none;}
 }
+
+/* Revision 4.3 – one handwritten brush language for the entire booking journey.
+   The irregular edge is painted in a scalable SVG BACKGROUND only. The text is never masked. */
+:root{
+  --journey-paint:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500%2076%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%230b6574%22%20d%3D%22M9%2012%20L38%209%2062%2010%2083%207%20130%209%20158%206%20190%208%20226%206%20250%208%20287%205%20322%207%20354%205%20385%208%20410%206%20443%209%20479%207%20495%2012%20489%2017%20498%2022%20493%2027%20500%2033%20495%2040%20498%2048%20490%2054%20496%2060%20478%2065%20446%2064%20415%2067%20379%2065%20347%2068%20310%2066%20276%2069%20244%2067%20210%2069%20174%2066%20140%2068%20111%2066%2082%2068%2054%2065%2027%2067%2011%2062%204%2057%208%2051%202%2045%207%2039%201%2033%208%2028%203%2022%2012%2017%20Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230b6574%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M13%209L100%205M318%204l131-2M6%2066l104%205M364%2070l115-4%22%20stroke-width%3D%221.8%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M2%2018l26-7M477%2014l21-3M4%2060l24%205M472%2065l24-7%22%20stroke-width%3D%221.2%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238bc6c7%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.23%22%3E%3Cpath%20d%3D%22M17%2017l62-3m-62%2043l95%203m277-45l86-2m-79%2045l80-2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M32%2012l107-1m229%2052l94-2%22%20stroke-width%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --journey-paint-shabbat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500%2076%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23641c26%22%20d%3D%22M9%2012%20L38%209%2062%2010%2083%207%20130%209%20158%206%20190%208%20226%206%20250%208%20287%205%20322%207%20354%205%20385%208%20410%206%20443%209%20479%207%20495%2012%20489%2017%20498%2022%20493%2027%20500%2033%20495%2040%20498%2048%20490%2054%20496%2060%20478%2065%20446%2064%20415%2067%20379%2065%20347%2068%20310%2066%20276%2069%20244%2067%20210%2069%20174%2066%20140%2068%20111%2066%2082%2068%2054%2065%2027%2067%2011%2062%204%2057%208%2051%202%2045%207%2039%201%2033%208%2028%203%2022%2012%2017%20Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23641c26%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M13%209L100%205M318%204l131-2M6%2066l104%205M364%2070l115-4%22%20stroke-width%3D%221.8%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M2%2018l26-7M477%2014l21-3M4%2060l24%205M472%2065l24-7%22%20stroke-width%3D%221.2%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f4c788%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.23%22%3E%3Cpath%20d%3D%22M17%2017l62-3m-62%2043l95%203m277-45l86-2m-79%2045l80-2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M32%2012l107-1m229%2052l94-2%22%20stroke-width%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --journey-paint-light:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500%2076%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23eaf5f0%22%20d%3D%22M9%2012%20L38%209%2062%2010%2083%207%20130%209%20158%206%20190%208%20226%206%20250%208%20287%205%20322%207%20354%205%20385%208%20410%206%20443%209%20479%207%20495%2012%20489%2017%20498%2022%20493%2027%20500%2033%20495%2040%20498%2048%20490%2054%20496%2060%20478%2065%20446%2064%20415%2067%20379%2065%20347%2068%20310%2066%20276%2069%20244%2067%20210%2069%20174%2066%20140%2068%20111%2066%2082%2068%2054%2065%2027%2067%2011%2062%204%2057%208%2051%202%2045%207%2039%201%2033%208%2028%203%2022%2012%2017%20Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23eaf5f0%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M13%209L100%205M318%204l131-2M6%2066l104%205M364%2070l115-4%22%20stroke-width%3D%221.8%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M2%2018l26-7M477%2014l21-3M4%2060l24%205M472%2065l24-7%22%20stroke-width%3D%221.2%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.23%22%3E%3Cpath%20d%3D%22M17%2017l62-3m-62%2043l95%203m277-45l86-2m-79%2045l80-2%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M32%2012l107-1m229%2052l94-2%22%20stroke-width%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+.journey .j-actions .next,
+.journey .j-actions .skip-meals,
+.journey #meals .j-meal-actions > button.j-link,
+.journey #meals .brush-button,
+.journey #meals .mealBtn,
+.journey .property-actions .choose,
+.j-tour .brush-button,
+.j-intro .j-skip,
+.journey .send{
+  font:700 25px/1.55 var(--brush);
+  letter-spacing:0;
+  color:#fff;
+  background:transparent var(--journey-paint) center / 100% 100% no-repeat;
+  border:0; border-radius:0; box-shadow:none;
+  padding:17px 29px 18px; min-height:66px;
+  text-align:center; text-decoration:none; text-wrap:balance;
+  white-space:normal; overflow:visible; clip-path:none;
+  transition:filter .22s ease,transform .22s ease;
+}
+/* Match the Shabbat section's established Kol Tuv palette, not a new shape. */
+.journey .j-actions.shabbat-next .next,
+.journey #meals .mealBtn{
+  background-image:var(--journey-paint-shabbat);
+  color:#fff8ed;
+}
+.journey .j-actions.shabbat-next .next{
+  font-size:23px; min-height:84px; padding:18px 27px 19px;
+}
+.journey .j-actions .next.long-next{font-size:23px;}
+.journey .property-actions .choose{
+  font-size:21px; min-height:54px; padding:12px 14px 13px;
+}
+.journey .property-actions .tour-btn,
+.journey .j-actions .j-back{
+  font:700 20px/1.5 var(--brush);
+  letter-spacing:0; color:#105866;
+  background:transparent var(--journey-paint-light) center / 100% 100% no-repeat;
+  border:0;border-radius:0;box-shadow:none;text-decoration:none;
+  padding:12px 16px 13px;min-height:50px;overflow:visible;
+}
+.journey .j-actions .skip-meals::after,
+.journey #meals .j-meal-actions > button.j-link::after{font-family:var(--brush);}
+.journey .j-actions .next:disabled{opacity:.4;cursor:default;}
+.journey .j-actions .skip-meals[hidden],.journey .j-actions .next[hidden],.journey .send[hidden]{display:none!important;}
+.j-tour .brush-button{font-size:25px;}
+.j-intro .j-skip{font-size:21px;min-height:54px;padding:12px 24px 14px;}
+@media(hover:hover){
+ .journey .j-actions button:not(:disabled):hover,
+ .journey .property-actions button:not(:disabled):hover,
+ .journey #meals .j-meal-actions button:not(:disabled):hover,
+ .journey #meals .mealBtn:hover,.j-tour .brush-button:hover,.j-intro .j-skip:hover{
+   filter:brightness(1.09);transform:translateY(-1px);
+ }
+}
+@media(max-width:700px){
+ .journey .j-actions .next,.journey .j-actions .skip-meals,
+ .journey #meals .j-meal-actions > button.j-link,.journey #meals .brush-button,
+ .journey #meals .mealBtn,.j-tour .brush-button,.journey .send{
+   font-size:21px; padding:14px 20px 15px;min-height:60px;max-width:100%;
+ }
+ .journey .j-actions.shabbat-next .next,.journey .j-actions .next.long-next{
+   font-size:19px;padding:16px 16px 17px;min-height:76px;
+ }
+ .journey .j-actions.shabbat-next .next .shabbat-art{width:62px;}
+ .journey .property-actions .choose,.journey .property-actions .tour-btn,
+ .journey .j-actions .j-back{font-size:18px;padding:12px 10px 13px;min-height:49px;}
+ .j-intro .j-skip{font-size:19px;}
+}
+@media(max-width:370px){
+ .journey .j-actions .next,.journey .j-actions .skip-meals{font-size:19px;padding-inline:17px;}
+ .journey .j-actions.shabbat-next .next{font-size:18px;}
+ .journey .j-actions.shabbat-next .next .shabbat-art{width:45px;}
+ .journey .j-actions .j-back{padding-inline:7px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .journey .j-actions button,.journey .property-actions button,.journey #meals button,.j-tour .brush-button,.j-intro .j-skip{transition:none;}
+}
 /* 13.12b – Claude: greeting fade starts only once the brush font is loaded, so the whole 2.8s darkening is visible */
 .j-intro .intro-pending{opacity:0}
 /* 13.12c – Claude: property cards stay hidden until their staggered entrance (no full flash behind the intro); terms close between steps; smaller corner buttons on phones */
