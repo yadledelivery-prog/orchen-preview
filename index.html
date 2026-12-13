@@ -677,7 +677,7 @@ function api(fn,args){return fetch(API,{method:'POST',credentials:'omit',redirec
 
 function renderOpts(){
   var o=INFO.options.length?INFO.options:[{key:'zimmer',label:'צימר'},{key:'apartment',label:'דירה'},{key:'both',label:'הדירה והצימר יחד (כל המתחם)'}];
-  $('opts').innerHTML=o.map(function(x){var bn={zimmer:'zimmer',apartment:'apartment',both:'complex'}[x.key]; return '<div class="opt ban'+(S.option===x.key?' on':'')+'" data-k="'+x.key+'"><div class="bimg" style="background-image:url(https://orchennofesh.netlify.app/photos/banners/'+bn+'.webp)"></div><div class="blab">'+(x.key==='both'?'כל המתחם':x.label)+'</div></div>';}).join('');
+  $('opts').innerHTML=o.map(function(x){var bn={zimmer:'zimmer',apartment:'apartment',both:'complex'}[x.key]; return '<div class="opt ban'+(S.option===x.key?' on':'')+'" data-k="'+x.key+'"><div class="bimg" style="background-image:url(https://orchen.pages.dev/photos/banners/'+bn+'.webp)"></div><div class="blab">'+(x.key==='both'?'כל המתחם':x.label)+'</div></div>';}).join('');
 }
 $('opts').onclick=function(e){var d=e.target.closest('.opt');if(!d)return;S.option=d.dataset.k;renderOpts();try{gSync();}catch(x){}sync();};
 $('types').onclick=function(e){
@@ -879,7 +879,7 @@ if(!FB) api('publicInfo').then(function(info){
 const PROPERTY_INFO={zimmer:{title:'צימר',photos:['banners/zimmer.webp','media/zimmer-room.jpg','media/zimmer-coffee.jpg','media/zimmer-bathroom.webp'],details:'',video:''},apartment:{title:'דירת נופש',photos:['banners/apartment.webp','media/apartment-balcony.jpg','media/apartment-bunks.jpg','media/apartment-bathroom.webp'],details:'',video:''},both:{title:'כל המתחם',photos:['banners/complex.webp','media/complex-deck-view.jpg','media/complex-deck.jpg','media/complex-pool.jpg','media/apartment-bunks.jpg','media/zimmer-room.jpg'],details:'',video:''}};
 (function(){
  if(FB)return;
- const base='https://orchennofesh.netlify.app/photos/', main=document.querySelector('main');
+ const base='https://orchen.pages.dev/photos/', main=document.querySelector('main');
  const [properties,dates,contact]=main.querySelectorAll(':scope > section'); const meals=$('meals'), form=$('f'), guestBox=form.querySelector('.gbox');
  const make=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e;};
  const underline='<svg class="j-underline" viewBox="0 0 150 14" aria-hidden="true"><path d="M147 3 Q89 0 3 11 Q57 4 120 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
