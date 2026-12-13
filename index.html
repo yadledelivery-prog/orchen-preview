@@ -342,7 +342,29 @@ main.journey>section[data-step="0"]>h2{display:none!important}
 @media(max-width:1040px){.journey~#chatTip{bottom:145px;left:18px!important;max-width:190px}}
 @media(max-width:700px){.journey~#chatTip{bottom:118px;left:12px!important;max-width:180px}}
 
-</style>
+/* 13.12 – Claude: no clipping of tall letters (ל), +0.5s on every animation */
+@keyframes brushGlyph{from{clip-path:polygon(120% -60%,120% -60%,120% 160%,120% 160%);transform:translate(2px,-2px) rotate(2deg)}45%{clip-path:polygon(48% -60%,120% -60%,120% 160%,64% 160%)}to{clip-path:polygon(-20% -60%,120% -60%,120% 160%,-20% 160%);transform:none}}
+.brush-glyph{clip-path:none}
+.j-heading h1,.brush-title,.j-intro .brush-title{overflow:visible;line-height:1.45;padding-top:.15em}
+@media (prefers-reduced-motion:no-preference){
+.brush-glyph{animation-duration:.98s!important}
+.j-intro .brush-glyph{animation-duration:1.15s!important}
+.j-underline path{animation-duration:1.25s!important}
+.j-intro .j-underline path{animation-duration:1.5s!important}
+.j-intro .intro-greeting .brush-glyph{animation-duration:3.15s!important}
+.j-intro .intro-fade{animation-duration:1.5s!important}
+.j-intro{transition:opacity 1.15s ease!important}
+.journey .reveal-properties .property{animation-duration:1.52s!important}
+.journey .reveal-properties .property:nth-child(2){animation-delay:1.5s!important}
+.journey .reveal-properties .property:nth-child(3){animation-delay:3s!important}
+.journey .stage-arrival{animation-duration:1.45s!important}
+.journey .j-heading.stage-arrival{animation-duration:1.22s!important}
+}/* 13.12 – Claude: property names back in the brush font (one line); help bubble small and short-lived so it never hides content */
+.journey .property .opt.ban .blab,.journey .property .opt.ban .blab .clear-mem{font-family:var(--brush)!important;font-weight:800!important;white-space:nowrap!important}
+.journey .property .opt.ban .blab{font-size:clamp(26px,2.6vw,32px)!important;line-height:1.35!important;overflow:visible}
+.journey~#chatTip{max-width:170px!important;font-size:.82rem;padding:.45rem .65rem;bottom:122px;left:12px!important;animation:tipLife 7s ease forwards!important}
+@keyframes tipLife{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:none}100%{opacity:0;visibility:hidden;transform:translateY(4px)}}
+@media (max-width:1100px){.journey~#chatTip{display:none!important}}</style>
 </head>
 <body>
 <main>
@@ -759,9 +781,9 @@ const PROPERTY_INFO={zimmer:{title:'צימר',photos:['banners/zimmer.webp','med
  window.refreshJourney=function(){if(INFO.whatsapp){$('chatWa').href=waLink();$('wa').href=waLink();}update();};
  const intro=make('div','j-intro','<div class="j-english">OR CHEN · KINNERET</div><div><div class="brush-title intro-greeting" role="status">שלום וברכה!</div>'+underline+'</div><button type="button" class="j-skip">דלגו לפתיחת ההזמנה ←</button>');
  document.body.append(intro);const introText=intro.querySelector('.brush-title');brushWrite(introText,'שלום וברכה!');
- let ending=false;const introTimer=setTimeout(()=>{introText.classList.remove('intro-greeting');brushWrite(introText,'הגעתם לאור חן בכנרת');let sub=make('div','intro-fade');sub.style.fontSize='.65em';sub.style.animationDelay='.9s';brushWrite(sub,'דירות נופש בטבריה');introText.append(sub);},3400);
- const endTimer=setTimeout(()=>endIntro(false),6350);
- function endIntro(skip){if(ending||introDone)return;ending=true;clearTimeout(introTimer);clearTimeout(endTimer);const finish=()=>{introDone=true;intro.remove();go(0);};if(skip||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}intro.classList.add('intro-leaving');setTimeout(finish,650);}
+ let ending=false;introText.style.transition='opacity .5s ease';const fadeTimer=setTimeout(()=>{introText.style.opacity='0';},3400);const introTimer=setTimeout(()=>{introText.style.opacity='1';introText.classList.remove('intro-greeting');brushWrite(introText,'הגעתם לאור חן בכנרת');let sub=make('div','intro-fade');sub.style.fontSize='.65em';sub.style.animationDelay='.9s';brushWrite(sub,'דירות נופש בטבריה');introText.append(sub);},3900);
+ const endTimer=setTimeout(()=>endIntro(false),7850);
+ function endIntro(skip){if(ending||introDone)return;ending=true;clearTimeout(introTimer);clearTimeout(endTimer);clearTimeout(fadeTimer);const finish=()=>{introDone=true;intro.remove();go(0);};if(skip||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}intro.classList.add('intro-leaving');setTimeout(finish,1150);}
  intro.querySelector('button').onclick=()=>endIntro(true);if(matchMedia('(prefers-reduced-motion: reduce)').matches)endIntro(true);
  document.querySelectorAll('.brush-button').forEach(e=>brushLabel(e,e.textContent));
  renderOpts();sync();go(0);window.refreshJourney();
