@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0c6475">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>אור חן בכנרת – דירות נופש בטבריה</title>
+<title>אוֹרחֵן בכנרת – דירות נופש בטבריה</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f5ef;color:#18302b;font:16px/1.55 system-ui,Arial,sans-serif}
@@ -533,12 +533,15 @@ body:has(> .j-intro) .journey{visibility:hidden}
 .j-skip-meal{background:none;border:0;padding:6px 4px;color:var(--kt-wine,#5b1f2a);font:600 16px 'Assistant',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(max-width:700px){.journey #meals .j-meal-actions .brush-button{width:100%}.journey #meals .j-meal-actions{align-items:stretch!important}.j-skip-meal{align-self:center}}/* 13.12g – Claude: estimated Shabbat meals price */
 .journey #meals .meal-est{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fbf3e4;color:var(--kt-wine,#5b1f2a);font:700 17px/1.5 'Assistant',sans-serif}
+/* 13.12h – Claude: brand logo אוֹרחֵן בכנרת with the sun as holam (reusable .oc-logo) */
+.oc-logo{white-space:nowrap}.oc-logo .sun-holam{width:.55em;height:.55em;top:-.4em;left:calc(50% + .06em);animation:sunSpin 9s linear infinite}
+.j-mark.j-sun svg{width:62%;height:62%}
 </style>
 </head>
 <body>
 <main>
   <header class="hero">
-    <h1>אור חן בכנרת | דירות נופש בטבריה</h1>
+    <h1>אוֹרחֵן בכנרת | דירות נופש בטבריה</h1>
     <p>צימר ודירת נופש במרכז טבריה · בקשת אירוח</p>
   </header>
 
@@ -624,7 +627,7 @@ body:has(> .j-intro) .journey{visibility:hidden}
 </main>
 
 <main id="fbMain" hidden>
-  <header class="hero"><h1>אור חן בכנרת | דירות נופש בטבריה</h1><p>איך היה האירוח?</p></header>
+  <header class="hero"><h1>אוֹרחֵן בכנרת | דירות נופש בטבריה</h1><p>איך היה האירוח?</p></header>
   <section>
     <h2 id="fbHi">נשמח לשמוע!</h2>
     <form id="fbForm" novalidate>
@@ -646,8 +649,8 @@ body:has(> .j-intro) .journey{visibility:hidden}
 
 <button type="button" id="chatBtn" aria-label="צ׳אט עזרה">💬</button>
 <div id="chatTip" hidden><button type="button" id="chatTipX" aria-label="סגירה">×</button><span>היי 👋 צריכים עזרה? אפשר לשאול אותי כל שאלה</span></div>
-<div id="chatBox" hidden role="dialog" aria-label="עוזר אור חן בכנרת">
-  <div class="ch-h"><b>עוזר אור חן בכנרת</b><button type="button" id="chatX" aria-label="סגירה">×</button></div>
+<div id="chatBox" hidden role="dialog" aria-label="עוזר אוֹרחֵן בכנרת">
+  <div class="ch-h"><b>עוזר אוֹרחֵן בכנרת</b><button type="button" id="chatX" aria-label="סגירה">×</button></div>
   <div id="chatLog" aria-live="polite"></div>
   <div id="chatChips"></div>
   <form id="chatForm" autocomplete="off"><input id="chatIn" maxlength="300" placeholder="כתבו שאלה…"><button type="submit">שליחה</button></form>
@@ -852,7 +855,7 @@ if(!FB) api('publicInfo').then(function(info){
   var CHIPS=['שעות כניסה ויציאה','מותר עם כלב?','איך משלמים?','ארוחות שבת','איפה המקום?'];
   $('chatChips').innerHTML=CHIPS.map(function(c){return '<button type="button">'+c+'</button>';}).join('');
   $('chatChips').onclick=function(e){ var b=e.target.closest('button'); if(b) ask(b.textContent); };
-  function open(){ tip.hidden=true; box.hidden=false; $('chatBtn').hidden=true; if(!opened){ opened=true; add('שלום! אני העוזר של אור חן בכנרת 😊 שאלו אותי על המקום, השעות, התשלום או ההזמנה.','b'); } try{sessionStorage.setItem('oc_chat_seen','1');}catch(e){} setTimeout(function(){ if(window.innerWidth>480) $('chatIn').focus(); },50); }
+  function open(){ tip.hidden=true; box.hidden=false; $('chatBtn').hidden=true; if(!opened){ opened=true; add('שלום! אני העוזר של אוֹרחֵן בכנרת 😊 שאלו אותי על המקום, השעות, התשלום או ההזמנה.','b'); } try{sessionStorage.setItem('oc_chat_seen','1');}catch(e){} setTimeout(function(){ if(window.innerWidth>480) $('chatIn').focus(); },50); }
   function close(){ box.hidden=true; $('chatBtn').hidden=false; }
   function ask(q){
     q=String(q||'').trim(); if(!q) return; add(q,'u'); $('chatIn').value='';
@@ -881,7 +884,7 @@ const PROPERTY_INFO={zimmer:{title:'צימר',photos:['banners/zimmer.webp','med
  const make=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e;};
  const underline='<svg class="j-underline" viewBox="0 0 150 14" aria-hidden="true"><path d="M147 3 Q89 0 3 11 Q57 4 120 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
  main.classList.add('journey','j-wait');
- const top=make('div','j-top','<div class="j-brand"><span class="j-mark">≈</span><span>אור חן בכנרת<small>OR CHEN · KINNERET</small></span></div><div><div class="j-progress" aria-hidden="true"></div><div class="j-count" aria-live="polite"></div></div>');
+ const top=make('div','j-top','<div class="j-brand"><span class="j-mark j-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#f5a400" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g><circle cx="12" cy="12" r="5" fill="#ffbf1a"/></svg></span><span><span class="oc-logo" aria-label="אוֹרחֵן בכנרת">א<span class="sun-vav">ו<svg class="sun-holam" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#f5a400" stroke-width="2.6" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g><circle cx="12" cy="12" r="5.6" fill="#ffbf1a"/></svg></span>רחֵן בכנרת</span><small>ORCHEN · KINNERET</small></span></div><div><div class="j-progress" aria-hidden="true"></div><div class="j-count" aria-live="polite"></div></div>');
  const heading=make('div','j-heading','<div class="j-kicker">החופשה שלכם מתחילה כאן</div><h1 tabindex="-1"></h1>'+underline+'<p></p>');
  const loading=make('div','j-loading','<span role="status">מכינים לכם את המקום… טוענים זמינות ומחירים.</span>');
  main.prepend(top,heading,loading);
@@ -907,7 +910,7 @@ const PROPERTY_INFO={zimmer:{title:'צימר',photos:['banners/zimmer.webp','med
  $('name').placeholder='השם שלכם';$('phone').placeholder='050-0000000';$('email').placeholder='name@example.com';$('idno').placeholder='מספר תעודה';$('notes').placeholder='ספרו לנו כאן…';
  if(originalDisclosure){originalDisclosure.classList.add('contact-disclosure');originalDisclosure.style.removeProperty('margin-top');}
  [contactWelcome.querySelector('.contact-hand'),...form.querySelectorAll('.contact-group-title')].forEach(e=>brushLabel(e,e.textContent));
- const foot=make('div','j-foot','<button type="button" data-foot="reviews">מה אומרים עלינו</button><button type="button" data-foot="terms">תקנון האירוח</button><span> · אור חן בכנרת</span>');main.append(foot);
+ const foot=make('div','j-foot','<button type="button" data-foot="reviews">מה אומרים עלינו</button><button type="button" data-foot="terms">תקנון האירוח</button><span> · אוֹרחֵן בכנרת</span>');main.append(foot);
  $('revSec').style.display='none';$('termsSec').hidden=true;
  const steps=[properties,dates,guests,contact,meals,summary];steps.forEach((e,i)=>e.dataset.step=i);
  const titles=['בחרו את הנכס שתרצו לנפוש בו','מתי תרצו לנפוש אצלנו?','מי מגיע לנופש?','הפרטים שלכם?','שנדאג לכם לארוחות שבת, לשבת מיוחדת?','החופשה שלכם, רגע לפני…'];
@@ -949,7 +952,7 @@ function mealEst(){const c=(typeof INFO!=='undefined'&&INFO&&INFO.meals)||{tiers
  const oldPopup=showPopup;showPopup=function(p){if(PREVIEW_DISABLE_POPUP)return;if(!introDone){setTimeout(()=>showPopup(p),350);return;}oldPopup(p);if(p&&/^#(book|meals)/.test(p.btnUrl||'')){const old=$('popBtn').onclick;$('popBtn').onclick=function(e){old.call(this,e);go(S.option?1:0);};}};
  new MutationObserver(()=>{if(done.hidden){if(step===5){next.disabled=send.disabled;brushLabel(next,send.disabled?'משגרים את הבקשה…':'שיגור בקשת האירוח ←');if($('msg').textContent)showError($('msg').textContent);}return;}finished=true;steps.forEach(e=>e.hidden=true);nav.hidden=aux.hidden=err.hidden=true;writeTitle('איזה כיף! אנחנו כבר מחכים לכם בטבריה!');heading.querySelector('p').textContent='בקשת האירוח התקבלה וממתינה לאישור.';done.scrollIntoView({behavior:'smooth'});}).observe(form,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden']});
  window.refreshJourney=function(){if(INFO.whatsapp){$('chatWa').href=waLink();$('wa').href=waLink();}update();};
- const intro=make('div','j-intro','<div class="j-english">OR CHEN · KINNERET</div><div><div class="brush-title intro-pending" role="status">שלום וברכה!</div>'+underline+'</div><button type="button" class="j-skip">דלגו לפתיחת ההזמנה ←</button>');
+ const intro=make('div','j-intro','<div class="j-english">ORCHEN · KINNERET</div><div><div class="brush-title intro-pending" role="status">שלום וברכה!</div>'+underline+'</div><button type="button" class="j-skip">דלגו לפתיחת ההזמנה ←</button>');
  document.body.append(intro);const introText=intro.querySelector('.brush-title');/* Greeting is one intact text node: no stagger or glyph masks. */
  let ending=false;introText.style.transition='opacity .5s ease';let fadeTimer,introTimer,endTimer;const startIntro=()=>{if(ending)return;introText.classList.remove('intro-pending');introText.classList.add('intro-greeting');fadeTimer=setTimeout(()=>{introText.style.opacity='0';},3400);introTimer=setTimeout(()=>{introText.style.opacity='1';introText.classList.remove('intro-greeting');introText.setAttribute('aria-label','הגעתם לאורחן בכנרת, דירות נופש בטבריה');introText.innerHTML='<span class="brush-word brush-glyph intro-l1" style="--i:0">הגעתם</span><br><span class="brush-word brush-glyph" style="--i:4">לא<span class="sun-vav">ו<svg class="sun-holam" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#f5a400" stroke-width="2.6" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g><circle cx="12" cy="12" r="5.6" fill="#ffbf1a"/></svg></span>רחֵן</span> <span class="brush-word brush-glyph" style="--i:9">בכנרת</span>';let sub=make('div','intro-fade');sub.style.fontSize='.65em';sub.style.animationDelay='.9s';brushWrite(sub,'דירות נופש בטבריה');introText.append(sub);},3900);
  endTimer=setTimeout(()=>endIntro(false),7850);};Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(startIntro)));
